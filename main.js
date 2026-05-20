@@ -1,13 +1,27 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     const generateBtn = document.getElementById('generate-btn');
+    const themeToggle = document.getElementById('theme-toggle');
     const numberPlaceholders = document.querySelectorAll('.number-placeholder');
+    const html = document.documentElement;
 
+    // Theme Logic
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = html.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        html.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+    });
+
+    // Generate Numbers Logic
     generateBtn.addEventListener('click', () => {
         generateBtn.disabled = true;
         numberPlaceholders.forEach(placeholder => {
             placeholder.textContent = '';
-            placeholder.style.backgroundColor = '#e9ecef';
+            placeholder.style.backgroundColor = 'var(--placeholder-bg)';
         });
 
         const numbers = generateUniqueNumbers();
@@ -30,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const randomNumber = Math.floor(Math.random() * 45) + 1;
             numbers.add(randomNumber);
         }
-        return Array.from(numbers);
+        return Array.from(numbers).sort((a, b) => a - b);
     }
 
     function getNumberColor(number) {

@@ -2,16 +2,25 @@
 
 ## Overview
 
-This is a simple web application that generates random lottery numbers.
+This is a simple web application that generates random lottery numbers. It features a modern, responsive design with support for both light and dark modes.
 
 ## Features
 
-*   Generates 6 unique random numbers between 1 and 45.
-*   Displays the generated numbers to the user.
-*   Modern and visually appealing design.
+*   **Number Generation**: Generates 6 unique random numbers between 1 and 45.
+*   **Sequential Animation**: Numbers are displayed one by one with a smooth transition.
+*   **Theming**: Toggle between Dark Mode and Light Mode with persistence via `localStorage`.
+*   **Visual Design**: Modern aesthetic using CSS Cascade Layers, logical properties, and glassmorphism-inspired container.
+*   **Responsive**: Works perfectly on both desktop and mobile devices.
 
-## Current Plan
+## Current Project State
 
-*   **index.html**: Update the HTML structure for the lottery generator.
-*   **style.css**: Add styles for a modern and visually appealing design.
-*   **main.js**: Implement the logic for generating and displaying the lottery numbers.
+*   **index.html**: Main structure with a theme toggle button and lottery number placeholders.
+*   **style.css**: Styled using CSS Cascade Layers (`@layer`) and CSS variables for theming.
+*   **main.js**: Handles number generation logic, animations, and theme state management.
+
+## Plan & Steps
+
+1.  **Implemented CSS Variables**: Defined colors for both light and dark themes.
+2.  **Added Theme Toggle**: Integrated a toggle button in the UI.
+3.  **Persistence**: used `localStorage` to remember the user's theme preference.
+4.  **Refinement**: Sorted generated numbers for better readability.
